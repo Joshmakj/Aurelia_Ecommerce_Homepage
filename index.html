@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELIA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family:'Inter',"Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:.2px;
+  margin:0;
+}
+header {
+  position:relative;
+  z-index:100;
+}
+.header-glass {
+  backdrop-filter:blur(8px);
+  background:rgba(255,255,255,0.95);
+}
+.icon-btn {
+  width:42px;
+  height:42px;
+  border:1px solid #ececec;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:white;
+  transition:.25s;
+}
+.icon-btn:hover {
+  border-color:#111;
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+.account-wrap {
+  position:relative;
+}
+.account-dropdown {
+  position:absolute;
+  top:56px;
+  right:0;
+  background:#fff;
+  border:1px solid #eaeaea;
+  border-radius:14px;
+  width:220px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.12);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:.2s;
+  padding:12px;
+  z-index:200;
+}
+.account-wrap:hover .account-dropdown {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+.account-dropdown a {
+  display:block;
+  padding:10px 14px;
+  font-size:14px;
+  border-radius:8px;
+  color:#111;
+  text-decoration:none;
+}
+.account-dropdown a:hover {
+  background:#f5f5f5;
+}
+.dropdown-title {
+  font-size:13px;
+  color:#666;
+  padding:4px 6px 8px 6px;
+}
+.signup-btn {
+  background:black;
+  color:white !important;
+  text-align:center;
+  border-radius:8px;
+  margin-bottom:10px;
+  font-weight:500;
+  display:block;
+  padding:10px 0;
+}
+.signup-btn:hover {
+  background:#111;
+}
+.search-bar {
+  display:flex;
+  width:100%;
+  height:48px;
+  background:#f4f4f4;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #eee;
+}
+.search-category {
+  background:#f4f4f4;
+  border-right:1px solid #ddd;
+  padding:0 16px;
+  font-size:13px;
+  outline:none;
+  border:none;
+}
+.search-input {
+  flex:1;
+  background:#f4f4f4 !important;
+  border: transparent !important;
+  padding:0 16px;
+  font-size:14px;
+  outline:none;
+}
+.search-button {
+  width:52px;
+  background:#e9e9e9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-overlay {
+  background:linear-gradient(to bottom,rgba(0,0,0,0.15),rgba(0,0,0,0.55));
+}
+.hero-text {
+  text-shadow:0 10px 30px rgba(0,0,0,0.7);
+}
+.brand-logo {
+  font-size:26px;
+  letter-spacing:10px;
+  font-weight:500;
+}
+nav a {
+  position:relative;
+}
+nav a::after {
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0%;
+  height:1px;
+  background:#111;
+  transition:.3s;
+}
+nav a:hover::after {
+  width:100%;
+}
+.hero-arrow {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:50px;
+  height:50px;
+  background:rgba(255,255,255,0.3);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:10;
+  transition:all .3s;
+}
+.hero-arrow:hover {
+  background:rgba(255,255,255,0.6);
+}
+.hero-arrow.left { left:40px; }
+.hero-arrow.right { right:40px; }
+
+/* ──────────────────────────────────────────────
+   Mobile Sidebar
+────────────────────────────────────────────── */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100%;
+  background: white;
+  box-shadow: 3px 0 20px rgba(0,0,0,0.18);
+  z-index: 9999;
+  transition: left 0.32s ease;
+  overflow-y: auto;
+}
+#sidebar.open {
+  left: 0;
+}
+#sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.32s ease;
+}
+#sidebar-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.sidebar-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sidebar-link {
+  display: block;
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1px solid #f8f8f8;
+}
+.sidebar-link:hover {
+  background: #fafafa;
+}
+.sidebar-search {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+/* ──────────────────────────────────────────────
+   Responsive Rules – only 320px fix for icons
+────────────────────────────────────────────── */
+
+/* Very small screens (320px) – smaller cart/account/wishlist icons */
+@media (max-width: 480px) {
+  /* Announcement bar – already fixed previously */
+  .announcement-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 11px !important;
+    padding: 8px 12px !important;
+    text-align: center !important;
+  }
+
+  .announcement-bar .flag-part {
+    position: static !important;
+    font-size: 12px !important;
+  }
+
+  /* Icons (cart, wishlist, account) – smaller size & spacing */
+  .icon-btn {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .icon-btn i {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .flex.items-center.gap-5 {
+    gap: 12px !important; /* reduced from gap-5 (20px) */
+  }
+
+  /* Brand logo slightly smaller to balance */
+  .brand-logo {
+    font-size: 20px !important;
+    letter-spacing: 4px !important;
+  }
+
+  /* Desktop nav (only if visible in test) */
+  .desktop-nav {
+    font-size: 11px !important;
+    gap: 10px !important;
+    padding: 8px 12px !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .brand-logo {
+    font-size: 22px;
+    letter-spacing: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Header / Navbar mobile */
+  header .px-12 { padding-left: 1rem !important; padding-right: 1rem !important; }
+  header .py-6 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  header .px-14 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  .search-bar-container { display: none !important; }
+  .desktop-nav { display: none !important; }
+  .hamburger-btn { display: flex !important; }
+  .icon-btn { width: 38px; height: 38px; }
+  .gap-5 { gap: 0.875rem; }
+
+  /* Hero mobile */
+  #slider img {
+    height: 340px !important;
+  }
+  .hero-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+  .hero-arrow.left { left: 16px; }
+  .hero-arrow.right { right: 16px; }
+  .hero-text h1 {
+    font-size: 2.25rem !important;
+    line-height: 1.1;
+  }
+  .hero-text > div {
+    font-size: 0.875rem !important;
+    tracking-[4px] !important;
+  }
+
+  /* Category section mobile */
+  section.bg-[#f6f6f6] {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+  .max-w-[1300px].mx-auto.px-10 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  #catScroll {
+    gap: 1.25rem !important;
+  }
+  .min-w-[170px] {
+    min-width: 135px !important;
+  }
+  .w-[150px] {
+    width: 120px !important;
+  }
+  .h-[150px] {
+    height: 120px !important;
+  }
+  .text-\[16px\] {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* Desktop protection – no changes */
+@media (min-width: 769px) {
+  .hamburger-btn { display: none !important; }
+}
+</style>
+</head>
+<body class="bg-white text-[#111]">
+
+<!-- Announcement bar -->
+<div class="announcement-bar bg-black text-white text-[13px] text-center py-2 tracking-wide">
+  Free shipping on orders over ₹999
+  <span class="flag-part">🇮🇳 India</span>
+</div>
+
+<header class="border-b header-glass sticky top-0 z-50 bg-white/95">
+  <div class="flex items-center justify-between px-12 py-6">
+    <div class="brand-logo">AURELIA</div>
+
+    <div class="flex-1 px-14 search-bar-container">
+      <div class="search-bar">
+        <select class="search-category">
+          <option>All Categories</option>
+          <option>New Arrivals</option>
+          <option>Women</option>
+          <option>Men</option>
+          <option>Kids</option>
+          <option>Beauty</option>
+          <option>Shoes</option>
+          <option>Accessories</option>
+          <option>Home</option>
+          <option>Electronics</option>
+          <option>Sports</option>
+          <option>Sale</option>
+        </select>
+        <input type="text" placeholder="Search products, brands and more" class="search-input">
+        <div class="search-button">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-5">
+      <button class="hamburger-btn hidden focus:outline-none" id="open-sidebar">
+        <div class="w-7 h-7 flex flex-col justify-center items-center gap-[5px]">
+          <span class="block w-6 h-0.5 bg-black rounded-full"></span>
+          <span class="block w-6 h-0.5 bg-black rounded-full"></span>
+          <span class="block w-6 h-0.5 bg-black rounded-full"></span>
+        </div>
+      </button>
+
+      <div class="account-wrap">
+        <a href="login.html" class="icon-btn">
+          <i data-lucide="user" class="w-[18px] h-[18px]"></i>
+        </a>
+        <div class="account-dropdown">
+          <div class="dropdown-title">New user?</div>
+          <a href="#" class="signup-btn">Create account</a>
+          <a href="#">Your Orders</a>
+          <a href="#">Wishlist</a>
+          <a href="#">Rewards</a>
+        </div>
+      </div>
+      <div class="icon-btn"><i data-lucide="heart" class="w-[18px] h-[18px]"></i></div>
+      <div class="icon-btn"><i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i></div>
+    </div>
+  </div>
+
+  <nav class="desktop-nav flex justify-center gap-12 text-[14px] py-4 text-gray-700 tracking-wide border-t border-gray-200">
+    <a>New</a>
+    <a>Women</a>
+    <a>Men</a>
+    <a>Kids</a>
+    <a>Beauty</a>
+    <a>Shoes</a>
+    <a>Accessories</a>
+    <a>Home</a>
+    <a>Electronics</a>
+    <a>Sports</a>
+    <a>Sale</a>
+  </nav>
+</header>
+
+<!-- Mobile Sidebar – unchanged -->
+<div id="sidebar">
+  <div class="sidebar-header">
+    <div class="text-2xl font-medium tracking-wider">AURELIA</div>
+    <button id="close-sidebar" class="text-3xl leading-none">×</button>
+  </div>
+
+  <div class="sidebar-search">
+    <div class="search-bar">
+      <select class="search-category">
+        <option>All Categories</option>
+        <option>New Arrivals</option>
+        <option>Women</option>
+        <option>Men</option>
+        <option>Kids</option>
+        <option>Beauty</option>
+        <option>Shoes</option>
+        <option>Accessories</option>
+        <option>Home</option>
+        <option>Electronics</option>
+        <option>Sports</option>
+        <option>Sale</option>
+      </select>
+      <input type="text" placeholder="Search products, brands and more" class="search-input">
+      <div class="search-button">
+        <i data-lucide="search" class="w-5 h-5"></i>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" class="sidebar-link">New</a>
+  <a href="#" class="sidebar-link">Women</a>
+  <a href="#" class="sidebar-link">Men</a>
+  <a href="#" class="sidebar-link">Kids</a>
+  <a href="#" class="sidebar-link">Beauty</a>
+  <a href="#" class="sidebar-link">Shoes</a>
+  <a href="#" class="sidebar-link">Accessories</a>
+  <a href="#" class="sidebar-link">Home</a>
+  <a href="#" class="sidebar-link">Electronics</a>
+  <a href="#" class="sidebar-link">Sports</a>
+  <a href="#" class="sidebar-link">Sale</a>
+</div>
+
+<div id="sidebar-overlay"></div>
+
+<!-- Hero section – unchanged -->
+<section class="relative overflow-hidden">
+  <div id="slider" class="flex transition-transform duration-700">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop" class="w-full h-[590px] object-cover flex-shrink-0">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop" class="w-full h-[590px] object-cover flex-shrink-0">
+    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=2070&auto=format&fit=crop" class="w-full h-[590px] object-cover flex-shrink-0">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=2070&auto=format&fit=crop" class="w-full h-[590px] object-cover flex-shrink-0">
+    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=2070&auto=format&fit=crop" class="w-full h-[590px] object-cover flex-shrink-0">
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" class="w-full h-[590px] object-cover flex-shrink-0">
+  </div>
+  <div class="absolute inset-0 hero-overlay"></div>
+  <button onclick="prevHero()" class="hero-arrow left">‹</button>
+  <button onclick="nextHero()" class="hero-arrow right">›</button>
+  <div class="absolute inset-0 flex items-center justify-center px-4">
+    <div class="text-center text-white hero-text">
+      <div class="text-sm tracking-[6px] mb-3 opacity-80">AURELIA COLLECTION</div>
+      <h1 class="text-5xl font-semibold mb-4 tracking-wide">Modern Luxury Essentials</h1>
+      <button class="bg-white text-black px-8 py-3 text-sm tracking-widest font-medium hover:bg-black hover:text-white transition">
+        SHOP NOW
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="bg-[#f6f6f6] py-16">
+  <div class="max-w-[1300px] mx-auto px-10 mb-12 flex items-end justify-between">
+    <div>
+      <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
+        Shop by Category
+      </h2>
+      <p class="text-gray-500 text-sm mt-2">
+        Find everything from fashion to electronics in one place
+      </p>
+    </div>
+    <button class="text-sm font-medium border border-black px-6 py-2 rounded-full text-white bg-black transition duration-300 hover:bg-gray-800">
+      Explore more
+    </button>
+  </div>
+  <div class="max-w-[1300px] mx-auto px-10 relative">
+    <button onclick="scrollLeftCat()" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow w-10 h-10 rounded-full flex items-center justify-center z-20 text-xl">‹</button>
+    <button onclick="scrollRightCat()" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow w-10 h-10 rounded-full flex items-center justify-center z-20 text-xl">›</button>
+    <div id="catScroll" class="flex items-start gap-12 overflow-x-auto scroll-smooth py-6 snap-x snap-mandatory" style="scrollbar-width:none;-ms-overflow-style:none;">
+      <style>#catScroll::-webkit-scrollbar{display:none;}</style>
+      <div class="flex flex-col items-center text-center cursor-pointer group min-w-[170px] pt-4 snap-start">
+        <div class="p-2">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" class="w-[150px] h-[150px] object-cover rounded-3xl transition duration-300 group-hover:scale-110 group-hover:-translate-y-2 shadow-sm group-hover:shadow-2xl">
+        </div>
+        <p class="mt-4 text-[16px] font-medium">Mobiles</p>
+      </div>
+      <div class="flex flex-col items-center text-center cursor-pointer group min-w-[170px] pt-4 snap-start">
+        <div class="p-2">
+          <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?w=500" class="w-[150px] h-[150px] object-cover rounded-3xl transition duration-300 group-hover:scale-110 group-hover:-translate-y-2 shadow-sm group-hover:shadow-2xl">
+        </div>
+        <p class="mt-4 text-[16px] font-medium">Fashion</p>
+      </div>
+      <div class="flex flex-col items-center text-center cursor-pointer group min-w-[170px] pt-4 snap-start">
+        <div class="p-2">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500" class="w-[150px] h-[150px] object-cover rounded-3xl transition duration-300 group-hover:scale-110 group-hover:-translate-y-2 shadow-sm group-hover:shadow-2xl">
+        </div>
+        <p class="mt-4 text-[16px] font-medium">Electronics</p>
+      </div>
+      <div class="flex flex-col items-center text-center cursor-pointer group min-w-[170px] pt-4 snap-start">
+        <div class="p-2">
+          <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=500" class="w-[150px] h-[150px] object-cover rounded-3xl transition duration-300 group-hover:scale-110 group-hover:-translate-y-2 shadow-sm group-hover:shadow-2xl">
+        </div>
+        <p class="mt-4 text-[16px] font-medium">Furniture</p>
+      </div>
+      <div class="flex flex-col items-center text-center cursor-pointer group min-w-[170px] pt-4 snap-start">
+        <div class="p-2">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500" class="w-[150px] h-[150px] object-cover rounded-3xl transition duration-300 group-hover:scale-110 group-hover:-translate-y-2 shadow-sm group-hover:shadow-2xl">
+        </div>
+        <p class="mt-4 text-[16px] font-medium">Beauty</p>
+      </div>
+      <div class="flex flex-col items-center text-center cursor-pointer group min-w-[170px] pt-4 snap-start">
+        <div class="p-2">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500" class="w-[150px] h-[150px] object-cover rounded-3xl transition duration-300 group-hover:scale-110 group-hover:-translate-y-2 shadow-sm group-hover:shadow-2xl">
+        </div>
+        <p class="mt-4 text-[16px] font-medium">Grocery</p>
+      </div>
+      <div class="flex flex-col items-center text-center cursor-pointer group min-w-[170px] pt-4 snap-start">
+        <div class="p-2">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" class="w-[150px] h-[150px] object-cover rounded-3xl transition duration-300 group-hover:scale-110 group-hover:-translate-y-2 shadow-sm group-hover:shadow-2xl">
+        </div>
+        <p class="mt-4 text-[16px] font-medium">Shoes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Sidebar toggle
+const sidebar       = document.getElementById('sidebar');
+const overlay       = document.getElementById('sidebar-overlay');
+const openBtn       = document.getElementById('open-sidebar');
+const closeBtn      = document.getElementById('close-sidebar');
+
+if (openBtn)    openBtn.addEventListener('click',     () => { sidebar.classList.add('open'); overlay.classList.add('open'); });
+if (closeBtn)   closeBtn.addEventListener('click',    closeMenu);
+if (overlay)    overlay.addEventListener('click',     closeMenu);
+
+function closeMenu() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('open');
+}
+
+// Slider auto + manual
+let index = 0;
+const slider = document.getElementById("slider");
+const total  = slider.children.length;
+
+function showSlide() {
+  slider.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function nextHero() { index = (index + 1) % total; showSlide(); }
+function prevHero() { index = (index - 1 + total) % total; showSlide(); }
+
+setInterval(nextHero, 4500);
+
+// Category scroll buttons
+function scrollLeftCat()  { document.getElementById("catScroll").scrollBy({left: -340, behavior: 'smooth'}); }
+function scrollRightCat() { document.getElementById("catScroll").scrollBy({left:  340, behavior: 'smooth'}); }
+
+lucide.createIcons();
+</script>
+
+  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PremiumStore - Modern Ecommerce</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#000000",
+                    "background-light": "#f8f6f6",
+                    "background-dark": "#201212",
+                },
+                fontFamily: {
+                    "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
+    </script>
+
+    <style>
+        /* ────────────────────────────────────────────────
+           All custom styles are now scoped → will not affect navbar / search / other sections
+        ──────────────────────────────────────────────── */
+        .premium-store-scope {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .premium-store-scope .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .premium-store-scope .product-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+        }
+
+        .premium-store-scope .flash-gradient {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        /* Mobile improvements – only inside this component */
+        @media (max-width: 640px) {
+            .premium-store-scope .flash-sale-text h2 {
+                font-size: 2.5rem !important;
+                line-height: 1.1 !important;
+            }
+            .premium-store-scope .flash-sale-text p {
+                font-size: 1.125rem !important;
+            }
+            .premium-store-scope .timer-container {
+                flex-direction: row !important;
+                gap: 0.75rem !important;
+            }
+            .premium-store-scope .timer-container > div {
+                min-width: 70px !important;
+                padding: 0.75rem !important;
+            }
+            .premium-store-scope .timer-container > div .text-3xl {
+                font-size: 1.75rem !important;
+            }
+            .premium-store-scope .timer-container > div .text-xs {
+                font-size: 0.65rem !important;
+            }
+
+            .premium-store-scope main {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            .premium-store-scope .flash-gradient {
+                padding: 2rem 1.5rem !important;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .premium-store-scope .flash-sale-text h2 {
+                font-size: 2rem !important;
+            }
+            .premium-store-scope .flash-sale-text p {
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     PASTE THE FOLLOWING BLOCK INTO YOUR EXISTING PAGE
+     (after your navbar/header, where you want this content)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+
+<div class="premium-store-scope relative flex min-h-screen w-full flex-col overflow-x-hidden">
+
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 md:px-10 lg:px-20 py-6">
+
+        <section class="mb-16">
+            <div class="flash-gradient rounded-3xl p-8 md:p-16 relative overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=2070&auto=format&fit=crop')] opacity-20 bg-cover bg-center"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent"></div>
+                <div class="relative z-10 flex flex-col md:flex-row items-center gap-12">
+                    <div class="flex-1 text-center md:text-left flash-sale-text">
+                        <span class="inline-block bg-white/20 backdrop-blur-md px-5 py-2 rounded-full text-white text-sm font-bold tracking-widest uppercase mb-6">WEEKEND FLASH SALE</span>
+                        <h2 class="text-5xl md:text-7xl font-black text-white leading-tight mb-6">Up to <span class="text-white">60% OFF</span></h2>
+                        <p class="text-white/90 text-xl md:text-2xl mb-10 max-w-xl">Limited time only – premium fashion, watches, bags & home essentials at unbeatable prices.</p>
+                        <div class="flex flex-col sm:flex-row items-center gap-6 justify-center md:justify-start">
+                            <div class="flex gap-5 bg-black/30 backdrop-blur-md px-6 py-4 rounded-2xl timer-container">
+                                <div class="bg-white/90 backdrop-blur-md px-5 py-3 rounded-xl text-center min-w-[80px]">
+                                    <div class="text-3xl font-black text-black" id="hours">11</div>
+                                    <div class="text-xs text-black/70 uppercase tracking-wider">Hours</div>
+                                </div>
+                                <div class="bg-white/90 backdrop-blur-md px-5 py-3 rounded-xl text-center min-w-[80px]">
+                                    <div class="text-3xl font-black text-black" id="minutes">59</div>
+                                    <div class="text-xs text-black/70 uppercase tracking-wider">Mins</div>
+                                </div>
+                                <div class="bg-white/90 backdrop-blur-md px-5 py-3 rounded-xl text-center min-w-[80px]">
+                                    <div class="text-3xl font-black text-black" id="seconds">00</div>
+                                    <div class="text-xs text-black/70 uppercase tracking-wider">Secs</div>
+                                </div>
+                            </div>
+                            <button class="bg-white text-black px-10 py-5 rounded-2xl font-bold text-lg hover:bg-gray-200 transition-all shadow-2xl shadow-black/40">
+                                SHOP NOW
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex-1 hidden lg:block">
+                        <img class="rounded-3xl shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700 scale-105" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=2070&auto=format&fit=crop" alt="Premium fashion & accessories"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-extrabold tracking-tight">Top Rated Products</h2>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 rounded-full border border-[#e5dcdc] dark:border-[#3d2a2a] flex items-center justify-center hover:bg-white transition-colors">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button class="w-10 h-10 rounded-full border border-[#e5dcdc] dark:border-[#3d2a2a] flex items-center justify-center hover:bg-white transition-colors">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Card 1 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                        <div class="absolute bottom-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">BESTSELLER</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs text-[#866565] ml-1">(342)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Luxury Smart Watch Series 8</h3>
+                        <p class="text-xs text-[#866565] mb-4">By TechTrend</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$349.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                            <span class="text-xs text-[#866565] ml-1">(289)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Modern Home Air Purifier</h3>
+                        <p class="text-xs text-[#866565] mb-4">By PureLiving</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$179.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                        <div class="absolute bottom-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">TRENDING</div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs text-[#866565] ml-1">(415)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Elegant Leather Crossbody Bag</h3>
+                        <p class="text-xs text-[#866565] mb-4">By LuxeMode</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$89.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                            <span class="text-xs text-[#866565] ml-1">(267)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Summer Floral Maxi Dress</h3>
+                        <p class="text-xs text-[#866565] mb-4">By BloomWear</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$69.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 5 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs text-[#866565] ml-1">(312)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Luxury Smart Watch Series 8</h3>
+                        <p class="text-xs text-[#866565] mb-4">By TechTrend</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$349.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                            <span class="text-xs text-[#866565] ml-1">(198)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Elegant Leather Tote Bag</h3>
+                        <p class="text-xs text-[#866565] mb-4">By LuxeMode</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$129.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs text-[#866565] ml-1">(376)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Summer Floral Maxi Dress</h3>
+                        <p class="text-xs text-[#866565] mb-4">By BloomWear</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$69.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="product-card group bg-white dark:bg-[#2d1b1b] rounded-xl border border-[#e5dcdc] dark:border-[#3d2a2a] overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-[#f4f0f0] dark:bg-[#3d2a2a]">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=800&auto=format&fit=crop"/>
+                        <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                            <span class="text-xs text-[#866565] ml-1">(231)</span>
+                        </div>
+                        <h3 class="font-bold text-[#171212] dark:text-white mb-1 truncate">Robot Vacuum Cleaner Pro</h3>
+                        <p class="text-xs text-[#866565] mb-4">By CleanTech</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-black text-primary">$249.00</span>
+                            <button class="w-10 h-10 bg-[#f4f0f0] dark:bg-[#3d2a2a] hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-colors">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black text-white border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-[1440px] mx-auto px-4 md:px-10 lg:px-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="bg-white p-1.5 rounded-lg">
+                            <span class="material-symbols-outlined text-black text-xl">shopping_bag</span>
+                        </div>
+                        <h2 class="text-xl font-extrabold">PremiumStore</h2>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Your one-stop destination for premium electronics and professional gear. We partner with vetted vendors to bring you only the best quality products.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition-colors" href="#">
+                            <!-- Facebook icon -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+                        </a>
+                        <a class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition-colors" href="#">
+                            <!-- Twitter/X icon -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a class="hover:text-white transition-colors" href="#">Latest Arrivals</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Best Sellers</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Discounted Items</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Marketplace Sellers</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Brand Directory</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Customer Service</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a class="hover:text-white transition-colors" href="#">Tracking Orders</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Return Policy</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Help & Support</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Shipping Fees</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Stay Updated</h4>
+                    <p class="text-sm text-gray-400 mb-6">Subscribe to get notified about new arrivals and exclusive flash sales.</p>
+                    <form class="flex flex-col gap-3">
+                        <input class="w-full bg-gray-800 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-white text-white placeholder-gray-400" placeholder="Email address" type="email"/>
+                        <button class="bg-white text-black font-bold py-3 rounded-xl hover:bg-gray-200 transition-colors shadow-lg">
+                            Subscribe Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-400">© 2024 PremiumStore Marketplace. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <img class="h-6 brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJiVGjYJa-pDqaVSl-kL1YI7nxofRGX6q60fEUdIxH5nYOb9VZtO6S5y_JfDY2HRCS_hUd_PMyRVTJZ1m83T3L9Vw2hl02zCxagBcznkPv0uX6wW0gFI4mmbVIxJY4RNvVt6uIVpnnsANwBFqS9-mU2HAmzsQ8XTKx_DvDL4Z-o7dl8fCohuGN3BZ6w5aKzqE1YlG2CX8fNgg3VNRgVfJqrzSJcRGohnQiJNDTErXQOvVNyB6iEaz4jmMpgWUR-_q9wticG7h-tXc"/>
+                    <img class="h-6 brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN_-9vtg_77rJciATeIF9d4vLID0G9ylEti7iKcXyNwnP4Abo1WCvGDXm_EF-I2c_B3VmbT835UYsMpglwG9yjpUsyqsxyPEGxvYQfHK-6cH5OaCQCL0bYqgPHf88tkQvkBjWd_1tbbIMLI7xiwo3Ps1MO7Uz7AFah4XbuNpOFb7UrrCJ_tEtK0mUtpGk0occD0alCg3R0T8JuKRVE4BsivgjDoH5LaBeV-AG-rQKH9i2TguewKOrTiFlCvlHNf0qpr_i8khW8Hmw"/>
+                    <img class="h-6 brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT3Nf5uqyQ1m7AdCUkw2U6KK1yfQnA1bhCyCkMmu6p6G9ZlvEwex8IqYDJMvEDhlaJUPVj-Bf8L8mjx9mxDGG9Z1r53XvH__Cgx6HhPhMPrMmej7RdO63GrOne4s0W4SPhOyBLjzs5fpgrQWLdodeOlesJxFE_-yHVxkFvWcgOO5FtSEy3IO8IR2nWnR3orbAcy1EmYRgtMVVz2hOKjKvj2eHfRwyyFwYr_iYOlYzV5Ti9VMIc8yY8S4xG_g_ZpTC20O8Zwf3cGI8"/>
+                    <img class="h-6 brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx-oj9VdbncsU-Xqupi1RLJ2zVHx9pxDPggE1lGj8_aLqFH-SVhzWGdMMBVlguGh8QANPE_lq9EXz1WKeDF7Hl9i0lJK-LXlEgw1xvhN9JnABhjd6HNe2nCE8mAJ_vD1TuAoKsFVuayY9oXwu-RX96EeFhhritBBfznbpZogYYGUmuqD-QFHhqe9vBxFzCG1XaCJKdgTBdNlXBfwZ16lBFtAfvWxtdb2q9Tsf2TrfRj0a9EeiQf8TiaGSxvLN-1U0N_wLuvNevU6Y"/>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+function startTimer() {
+    let timeLeft = 11 * 3600 + 59 * 60 + 0;
+    const hoursEl   = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    const timer = setInterval(() => {
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            return;
+        }
+        timeLeft--;
+
+        const h = Math.floor(timeLeft / 3600);
+        const m = Math.floor((timeLeft % 3600) / 60);
+        const s = timeLeft % 60;
+
+        hoursEl.textContent   = h.toString().padStart(2, '0');
+        minutesEl.textContent = m.toString().padStart(2, '0');
+        secondsEl.textContent = s.toString().padStart(2, '0');
+    }, 1000);
+}
+
+window.onload = startTimer;
+</script>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     END OF BLOCK TO PASTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+
+  
+  <script src="router.js"></script>
+</body>
+</html>
+
+
